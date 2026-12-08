@@ -10,7 +10,7 @@ import { AddIcon, ArrowUpIcon } from 'tdesign-icons-react';
 
 import { cn, GLASS_RADIUS, Segmented } from '@ddrl/ui';
 
-import { Section, Specimen } from './stage';
+import { RuleList, Section, Specimen } from './stage';
 
 import './radius.css';
 
@@ -63,10 +63,10 @@ function Surface({
 const SHAPES: { label: string; rule: string; items: [string, string][]; demo: ReactNode }[] = [
   {
     label: '胶囊',
-    rule: '可点击的单行控件，圆角是高度的一半，不论多高。',
+    rule: '可点击的单行控件，圆角始终是高度的一半，不论多高。',
     items: [
       ['按钮、药丸、分段、徽章、下拉、引用行', 'rounded-full'],
-      ['图标块、图标按钮', '圆形'],
+      ['图标块、圆形图标按钮', '圆形 · rounded-full'],
     ],
     demo: (
       <div className="flex flex-col items-start gap-2">
@@ -83,13 +83,14 @@ const SHAPES: { label: string; rule: string; items: [string, string][]; demo: Re
   },
   {
     label: '固定',
-    rule: '同一组共用一个圆角，元素变高也不再变大。文字容器取单行高度的一半，一行时就是胶囊；卡片取一行设置的一半；图片是内容，固定用小圆角；输入框在桌面的密集布局里不用胶囊。',
+    rule: '同一组共用一个圆角，元素变高也不再变大。文字容器取单行高度的一半，一行时就是胶囊；卡片取一行设置的一半；图片固定用小圆角；输入框在密集布局里不用胶囊。',
     items: [
       ['行内代码', 'xs · 6'],
       ['输入框、工具提示、菜单项、缩略图', 'control · 12'],
       ['正文大图', 'media · 16'],
-      ['提示、用户气泡', 'bubble · 20'],
+      ['行内提示、用户消息气泡', 'bubble · 20'],
       ['卡片、设置分组、代码块、表格、通知', 'card · 24'],
+      ['输入区上方浮起附件卡、整屏弹层', 'float / sheet · 28'],
     ],
     demo: (
       <div className="space-y-2">
@@ -122,13 +123,13 @@ const SHAPES: { label: string; rule: string; items: [string, string][]; demo: Re
   },
   {
     label: '同心',
-    rule: '贴边的子元素：内圆角 = 外圆角 − 内边距。内边距取外圆角的四成左右，内圆角落在六成左右；子元素用 rounded-(--inner-radius) 跟随容器。玻璃容器的档位在 GLASS_RADIUS。',
+    rule: '贴边的子元素：内圆角 = 外圆角 − 内边距。内边距取外圆角的四成左右，内圆角落在六成左右；子元素用 rounded-(--inner-radius) 跟随容器。玻璃容器统一从 GLASS_RADIUS 取值。',
     items: [
-      ['菜单、气泡、斜杠命令', 'popover · 20，内边距 8'],
-      ['历史侧栏', 'panel · 24，内边距 8'],
-      ['输入区、审批卡；附件卡用 float', 'float · 28'],
-      ['确认对话框', 'dialog · 32'],
-      ['整屏弹层', 'sheet · 28'],
+      ['菜单、气泡、斜杠命令', 'popover · 20，pad 8'],
+      ['历史侧栏', 'panel · 24，pad 8'],
+      ['输入区、审批卡（附件卡用 rounded-float）', 'float · 28，pad 8'],
+      ['确认对话框', 'dialog · 32，pad 16'],
+      ['底部或左侧弹层', 'sheet · 28，pad 8'],
     ],
     demo: (
       <div className="space-y-3">
@@ -200,14 +201,7 @@ export function Radius() {
                 {shape.demo}
                 <div className="space-y-3">
                   <p className="text-label leading-relaxed">{shape.rule}</p>
-                  <div className="divide-y divide-line">
-                    {shape.items.map(([name, value]) => (
-                      <div key={name} className="flex items-baseline justify-between gap-3 py-1.5">
-                        <span className="min-w-0 text-label">{name}</span>
-                        <span className="shrink-0 text-xs text-muted-foreground">{value}</span>
-                      </div>
-                    ))}
-                  </div>
+                  <RuleList items={shape.items} />
                 </div>
               </div>
             </Specimen>

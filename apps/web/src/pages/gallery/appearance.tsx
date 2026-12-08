@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 
 import {
   AppearanceContext,
@@ -54,6 +54,21 @@ export function AppearanceProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
+  const isDefault =
+    theme === INITIAL.theme &&
+    level === INITIAL.level &&
+    material === INITIAL.material &&
+    refraction === INITIAL.refraction &&
+    bg === INITIAL.bg;
+
+  const reset = useCallback(() => {
+    setTheme(INITIAL.theme);
+    setLevel(INITIAL.level);
+    setMaterial(INITIAL.material);
+    setRefraction(INITIAL.refraction);
+    setBg(INITIAL.bg);
+  }, []);
+
   const value = useMemo(
     () => ({
       theme,
@@ -66,8 +81,10 @@ export function AppearanceProvider({ children }: { children: ReactNode }) {
       setRefraction,
       bg,
       setBg,
+      isDefault,
+      reset,
     }),
-    [theme, level, material, refraction, bg]
+    [theme, level, material, refraction, bg, isDefault, reset]
   );
 
   return <AppearanceContext.Provider value={value}>{children}</AppearanceContext.Provider>;

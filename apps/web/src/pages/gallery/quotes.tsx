@@ -1,11 +1,27 @@
 import { useState, type ComponentType, type ReactNode } from 'react';
-import { ChatBubbleIcon, FileIcon, HistoryIcon, JumpIcon } from 'tdesign-icons-react';
+import {
+  ChatBubbleIcon,
+  CopyIcon,
+  FileIcon,
+  HistoryIcon,
+  JumpIcon,
+  RefreshIcon,
+} from 'tdesign-icons-react';
 
-import { Button, cn, ImagePreview, type ImagePreviewItem } from '@ddrl/ui';
+import {
+  Button,
+  cn,
+  ImagePreview,
+  notify,
+  Popover,
+  Segmented,
+  Tooltip,
+  type ImagePreviewItem,
+} from '@ddrl/ui';
 import SentImageFrame from '../../../../../packages/chat/src/components/SentImageFrame';
 import { PagePreviewSheet } from '../../../../../packages/chat/src/pages/chat/components/PagePreviewSheet';
 
-import { Section } from './stage';
+import { Section, Specimen } from './stage';
 
 import type { PageRef } from '../../../../../packages/chat/src/page/types';
 
@@ -167,12 +183,14 @@ function PagePreview({
 
 export function Quotes() {
   const [open, setOpen] = useState(false);
+  const [replyState, setReplyState] = useState<'settled' | 'streaming'>('settled');
   const [preview, setPreview] = useState<{ images: ImagePreviewItem[]; index: number } | null>(
     null
   );
   const openImages = (images: ImagePreviewItem[], index: number) => setPreview({ images, index });
   const previewImages = preview?.images ?? [];
   const previewIndex = preview?.index ?? 0;
+
   return (
     <Section id="quote">
       <div className="grid gap-4 md:grid-cols-2">
@@ -198,6 +216,73 @@ export function Quotes() {
           <ShortBubble text="这几张有什么区别" />
         </Lane>
       </div>
+
+      <Specimen
+        label="助手回复收尾操作栏"
+        note="进行中的回答不显示复制、重新生成与用量，待生成结束后统一出现"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="text-xs font-semibold text-muted-foreground">qwen3:8b</span>
+          <Segmented
+            value={replyState}
+            onChange={setReplyState}
+            options={[
+              { value: 'settled', label: '已完成' },
+              { value: 'streaming', label: '生成中' },
+            ]}
+          />
+        </div>
+        <p className="text-sm leading-relaxed">
+          外圆角等于贴边子元素圆角加内边距（28 = 20 +
+          8），因此内部圆按钮和输入框四角能与玻璃边缘同心贴合
+          {replyState === 'streaming' ? '……' : '。'}
+        </p>
+        {replyState === 'settled' ? (
+          <div className="flex flex-wrap items-center gap-1 pt-1 text-xs text-muted-foreground">
+            <Tooltip content="复制回复">
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                aria-label="复制回复"
+                className="text-muted-foreground"
+                onClick={() => notify.success('已复制')}
+              >
+                <CopyIcon className="size-4" />
+              </Button>
+            </Tooltip>
+            <Tooltip content="重新生成">
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                aria-label="重新生成"
+                className="text-muted-foreground"
+              >
+                <RefreshIcon className="size-4" />
+              </Button>
+            </Tooltip>
+            <Popover
+              side="top"
+              trigger={
+                <Button variant="ghost" size="sm" className="px-2 text-xs text-muted-foreground">
+                  用量 384 token
+                </Button>
+              }
+            >
+              <div className="mb-2 font-medium">用量明细</div>
+              <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-xs">
+                <dt className="text-muted-foreground">输入</dt>
+                <dd>128</dd>
+                <dt className="text-muted-foreground">输出</dt>
+                <dd>256</dd>
+                <dt className="text-muted-foreground">总计</dt>
+                <dd>384</dd>
+              </dl>
+            </Popover>
+            <span className="ml-1">01:28</span>
+          </div>
+        ) : null}
+      </Specimen>
+
       <PagePreview open={open} onOpenChange={setOpen} />
       <ImagePreview
         open={preview != null}

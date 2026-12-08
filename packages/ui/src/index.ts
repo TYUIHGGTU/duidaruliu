@@ -2,7 +2,7 @@ export { cn } from './lib/utils';
 export { usePresence, usePresentValue } from './lib/presence';
 export { notify } from './notify';
 export { AppToaster } from './toaster';
-export { GLASS_RADIUS } from './lib/tokens';
+export { GLASS_RADIUS, MOTION_MS } from './lib/tokens';
 export {
   GlassSurface,
   type GlassRefraction,

@@ -17,6 +17,8 @@ export type Appearance = {
   setRefraction: (value: Refraction) => void;
   bg: Bg;
   setBg: (value: Bg) => void;
+  isDefault: boolean;
+  reset: () => void;
 };
 
 export const AppearanceContext = createContext<Appearance | null>(null);
