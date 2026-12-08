@@ -12,6 +12,7 @@ function Popover({
   align = 'start',
   open,
   onOpenChange,
+  pad = 8,
   className,
 }: {
   trigger: React.ReactElement;
@@ -20,6 +21,7 @@ function Popover({
   align?: 'start' | 'center' | 'end';
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
+  pad?: number;
   className?: string;
 }) {
   const drop = useDroplet<HTMLDivElement>();
@@ -38,7 +40,7 @@ function Popover({
               radius={GLASS_RADIUS.popover}
               refraction="always"
               variant="regular"
-              pad={4}
+              pad={pad}
               className={cn('min-w-52 p-3 text-sm', className)}
             >
               {children}

@@ -1,6 +1,5 @@
 import { useTranslation } from 'react-i18next';
-
-import { Group, NavRow } from './components/list';
+import { Group, NavRow } from '@ddrl/ui';
 
 import BarHeader from '../../shell/BarHeader';
 import { useSplitSettings } from '../../shell/layout';

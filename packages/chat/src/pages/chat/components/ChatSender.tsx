@@ -18,6 +18,7 @@ import {
   Menu,
   MenuItem,
   MenuLabel,
+  ThumbRemoveButton,
   notify,
   usePresence,
   usePresentValue,
@@ -62,7 +63,6 @@ import {
   toSuggestionOptions,
 } from '../../../utils/quickCommand';
 
-import ThumbRemoveButton from '../../../components/ThumbRemoveButton';
 import ModelPicker from './ModelPicker';
 import ModelStatusCard from './ModelStatusCard';
 import PageRefCard, { PageStatusCard, type PageChip } from './PageRefCard';
@@ -385,6 +385,7 @@ const ChatSender: React.FC = () => {
                 <img src={image.dataUrl} alt="" className="size-full object-cover" />
               </PreviewImageButton>
               <ThumbRemoveButton
+                label={t('chat.removeImage')}
                 onClick={() =>
                   setPendingImages((current) => current.filter((item) => item.id !== image.id))
                 }

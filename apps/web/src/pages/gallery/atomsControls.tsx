@@ -12,9 +12,9 @@ import {
   Select,
   Switch,
   Textarea,
+  ThumbRemoveButton,
 } from '@ddrl/ui';
 import CapabilityTags from '../../../../../packages/chat/src/components/CapabilityTags';
-import ThumbRemoveButton from '../../../../../packages/chat/src/components/ThumbRemoveButton';
 
 import { Section, Specimen } from './stage';
 
@@ -86,7 +86,7 @@ export function AtomsControls() {
           label="单行输入与尺寸档位"
           note="默认 h-10，紧凑档 h-8，圆角统一取 rounded-control"
         >
-          <div className="grid gap-3 sm:grid-cols-3">
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <Input
               aria-label="默认输入框"
               value={text}
@@ -101,6 +101,7 @@ export function AtomsControls() {
               onChange={(event) => setCompactText(event.target.value)}
             />
             <Input aria-label="禁用输入框" value="只读或不可编辑状态" disabled />
+            <Input aria-label="校验失败输入框" aria-invalid="true" value="invalid-url" readOnly />
           </div>
         </Specimen>
         <Specimen label="多行文本域、胶囊下拉与复合标签框">
@@ -315,6 +316,7 @@ export function AtomsControls() {
               >
                 <span className="flex size-full items-center justify-center text-body">{item}</span>
                 <ThumbRemoveButton
+                  label={`移除${item}`}
                   onClick={() => setThumbs((list) => list.filter((entry) => entry !== item))}
                 />
               </div>

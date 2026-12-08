@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Card, Collapsible, ConfirmDialog, Field, Input } from '@ddrl/ui';
+import { ActionRow, Card, Collapsible, ConfirmDialog, Field, Group, Input } from '@ddrl/ui';
 import { RotateCcw, Trash2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
@@ -7,7 +7,6 @@ import { storageGet, storageSet } from '../../../host';
 import { DEFAULT_OLLAMA_URL } from '../../../constants/command';
 import { parseHttpUrl } from '../../../utils/url';
 import type { OllamaModelParams } from '../../../hooks/useOllama';
-import { ActionRow, Group } from './list';
 
 type Params = Pick<OllamaModelParams, 'keep_alive' | 'options'>;
 type ParamKey = 'keep_alive' | keyof NonNullable<OllamaModelParams['options']>;

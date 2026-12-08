@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { ChevronRight } from 'lucide-react';
 
-import { Card } from '@ddrl/ui';
+import { Card } from './card';
 
 /** iOS 设置风格的分组列表。设置页的列表、行和行内操作都从这里取，保证各页一致。 */
 export function Group({
@@ -11,7 +11,7 @@ export function Group({
   children,
 }: {
   label?: ReactNode;
-  /** 分组标题右侧的操作，例如分类的更多菜单。 */
+  /** 分组标题右侧的操作，例如分类的更多菜单或已保存指示。 */
   action?: ReactNode;
   /** 分组下方的说明文字。 */
   note?: ReactNode;
@@ -98,7 +98,7 @@ export function ActionRow({
     <button
       type="button"
       disabled={disabled}
-      className={`flex min-h-12 w-full items-center gap-2.5 px-3 text-left text-body disabled:opacity-40 ${rowLine} ${rowPress} ${
+      className={`flex min-h-12 w-full items-center gap-2.5 px-3 text-left text-body disabled:pointer-events-none disabled:opacity-40 ${rowLine} ${rowPress} ${
         tone === 'destructive' ? 'text-danger' : 'text-brand'
       }`}
       onClick={onClick}

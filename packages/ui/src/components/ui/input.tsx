@@ -3,7 +3,7 @@ import { ChevronsUpDown } from 'lucide-react';
 import { cn } from '../../lib/utils';
 
 const fieldClass =
-  'w-full rounded-control border bg-background px-3 text-sm outline-none transition-[border-color,box-shadow] duration-150 placeholder:text-muted-foreground focus-visible:border-brand/50 focus-visible:ring-3 focus-visible:ring-brand/15';
+  'w-full rounded-control border bg-background px-3 text-sm outline-none transition-[border-color,box-shadow,opacity] duration-150 placeholder:text-muted-foreground focus-visible:border-brand/50 focus-visible:ring-3 focus-visible:ring-brand/15 aria-[invalid=true]:border-danger/70 aria-[invalid=true]:focus-visible:border-danger aria-[invalid=true]:focus-visible:ring-danger/15 disabled:cursor-not-allowed disabled:opacity-50';
 
 function Input({
   className,
@@ -24,7 +24,7 @@ function InputBox({ className, ...props }: React.ComponentProps<'div'>) {
     <div
       className={cn(
         fieldClass,
-        'py-2 focus-within:border-brand/50 focus-within:ring-3 focus-within:ring-brand/15',
+        'py-2 focus-within:border-brand/50 focus-within:ring-3 focus-within:ring-brand/15 has-[[aria-invalid=true]]:border-danger/70',
         className
       )}
       {...props}
@@ -41,7 +41,7 @@ function Select({ className, children, ...props }: React.ComponentProps<'select'
   return (
     <span className={cn('relative inline-flex shrink-0', className)}>
       <select
-        className="h-8 w-full cursor-default appearance-none rounded-full bg-fill pr-8 pl-3 text-label outline-none transition-colors duration-150 hover:bg-fill-hover focus-visible:ring-2 focus-visible:ring-brand/40"
+        className="h-8 w-full cursor-default appearance-none rounded-full bg-fill pr-8 pl-3 text-label outline-none transition-colors duration-150 hover:bg-fill-hover focus-visible:ring-2 focus-visible:ring-brand/40 disabled:cursor-not-allowed disabled:opacity-50"
         {...props}
       >
         {children}

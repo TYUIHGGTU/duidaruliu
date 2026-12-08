@@ -1,13 +1,22 @@
 import { useEffect, useState } from 'react';
 import { CheckIcon } from 'tdesign-icons-react';
 
-import { Button, Card, Collapsible, Field, Input, Segmented, SwitchRow, Textarea } from '@ddrl/ui';
+import {
+  Button,
+  Card,
+  Collapsible,
+  Field,
+  Group,
+  Input,
+  Segmented,
+  SwitchRow,
+  Textarea,
+} from '@ddrl/ui';
 import i18n from '../../../../../packages/chat/src/i18n';
 import {
   EditSheet,
   useSheetDraft,
 } from '../../../../../packages/chat/src/pages/setting/components/editSheet';
-import { Group } from '../../../../../packages/chat/src/pages/setting/components/list';
 import { parseHttpUrl } from '../../../../../packages/chat/src/utils/url';
 
 import { Section, Specimen } from './stage';

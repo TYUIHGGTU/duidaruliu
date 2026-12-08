@@ -1,5 +1,5 @@
 import { FC, useMemo, useState } from 'react';
-import { Badge, Button, Card, Chip, Tooltip } from '@ddrl/ui';
+import { Badge, Button, Card, Chip, ThumbRemoveButton, Tooltip } from '@ddrl/ui';
 import {
   Eye,
   FileText,
@@ -15,7 +15,6 @@ import { listPageImageUrls } from '../../../page/images';
 import { estimatePageTokens } from '../../../page/tokens';
 import { hostnameOf } from '../../../utils/url';
 import { ImagePreview, PreviewImageButton } from '../../../components/ImagePreview';
-import ThumbRemoveButton from '../../../components/ThumbRemoveButton';
 
 import { PagePreviewSheet } from './PagePreviewSheet';
 
@@ -228,7 +227,10 @@ const PageRefCard: FC<Props> = ({
                   <Link2 className="size-4" />
                 </span>
               )}
-              <ThumbRemoveButton onClick={() => onRemoveImage(image.url)} />
+              <ThumbRemoveButton
+                label={t('chat.removeImage')}
+                onClick={() => onRemoveImage(image.url)}
+              />
             </div>
           ))}
         </div>

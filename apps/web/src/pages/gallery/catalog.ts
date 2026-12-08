@@ -218,6 +218,37 @@ export const GROUPS = [
       },
     ],
   },
+  {
+    id: 'insights',
+    label: '工程与演进',
+    summary: '全仓代码审查发现的优化清单（含现状与优化后交互对比）及三端 Personal Agent 演化蓝图。',
+    items: [
+      {
+        id: 'audit-demos',
+        label: '优化效果对比',
+        source: 'Before / After',
+        note: '流式 Markdown DOM 重建、多模态纯图发送、划词翻译 7 语种修复的实时交互对比',
+      },
+      {
+        id: 'audit-list',
+        label: '代码优化清单',
+        source: '17 项逐行核验',
+        note: '按高/中/低优先级梳理的架构、安全、持久化、性能与工程化改进方案',
+      },
+      {
+        id: 'evolution-matrix',
+        label: '三端协同与远程 Skill',
+        source: 'Web · Chrome · Desktop',
+        note: 'Chrome 侧栏、Desktop 桌面端、Web 伴侣端能力分工与远程 /.well-known/ Skill 探测示意',
+      },
+      {
+        id: 'evolution-roadmap',
+        label: 'Agent 演化蓝图',
+        source: '2026 前沿调研',
+        note: 'MCP 2026-07-28、Harness Engineering、Karpathy LLM Wiki、流式 TTS 与可审计自进化路径',
+      },
+    ],
+  },
 ] as const;
 
 export type GroupId = (typeof GROUPS)[number]['id'];

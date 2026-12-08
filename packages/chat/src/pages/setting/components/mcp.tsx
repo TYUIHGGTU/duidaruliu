@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Alert, Card, Collapsible, Switch, Textarea } from '@ddrl/ui';
+import { Alert, Card, Collapsible, EmptyRow, Group, Row, Switch, Textarea } from '@ddrl/ui';
 import { Check } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
@@ -14,7 +14,6 @@ import { summarizeSavedServer, type SavedServerStatus } from '../../../mcp/serve
 import { MCP_MODEL_TOOL_CAP } from '../../../mcp/tools';
 import { useAppDispatch, useAppSelector } from '../../../hooks/useStore';
 import { saveMcpServers, saveMcpToolsEnabled } from '../../../store/mcpSlice';
-import { EmptyRow, Group, Row } from './list';
 
 const STATUS_DOT: Partial<Record<SavedServerStatus, string>> = {
   connected: 'bg-success',

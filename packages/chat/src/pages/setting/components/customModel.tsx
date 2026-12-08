@@ -1,14 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import {
+  ActionRow,
   Button,
   Card,
   Chip,
   Collapsible,
   ConfirmDialog,
+  EmptyRow,
   Field,
+  Group,
   Input,
   InputBox,
+  PageIntro,
   Select,
   Sheet,
   SwitchRow,
@@ -41,7 +45,6 @@ import {
   saveCustomService,
   setActiveCustomModel,
 } from '../../../store/customModelSlice';
-import { ActionRow, EmptyRow, Group, PageIntro } from './list';
 
 const PROTOCOL_LABEL: Record<CustomProtocol, string> = {
   chat_completions: 'Chat Completions',

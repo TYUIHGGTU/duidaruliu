@@ -14,6 +14,7 @@ import {
 } from 'tdesign-icons-react';
 
 import {
+  ActionRow,
   Badge,
   Button,
   Card,
@@ -23,11 +24,16 @@ import {
   CommandItem,
   CommandList,
   ConfirmDialog,
+  EmptyRow,
   GLASS_RADIUS,
   GlassSurface,
+  Group,
   Menu,
   MenuItem,
+  NavRow,
+  PageIntro,
   Popover,
+  Row,
   Segmented,
   Select,
   SwitchRow,
@@ -38,14 +44,6 @@ import CapabilityTags from '../../../../../packages/chat/src/components/Capabili
 import i18n from '../../../../../packages/chat/src/i18n';
 import { PageStatusCard } from '../../../../../packages/chat/src/pages/chat/components/PageRefCard';
 import WorkGroup from '../../../../../packages/chat/src/pages/chat/components/WorkGroup';
-import {
-  ActionRow,
-  EmptyRow,
-  Group,
-  NavRow,
-  PageIntro,
-  Row,
-} from '../../../../../packages/chat/src/pages/setting/components/list';
 import BarHeader from '../../../../../packages/chat/src/shell/BarHeader';
 import ChatBar from '../../../../../packages/chat/src/shell/ChatBar';
 

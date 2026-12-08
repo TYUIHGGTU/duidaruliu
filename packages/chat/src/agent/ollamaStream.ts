@@ -137,10 +137,12 @@ function wireMessage(
     };
     if (thinking) wire.thinking = thinking;
     if (calls.length) {
-      wire.tool_calls = calls.map((call): OllamaFunctionCall => ({
-        type: 'function',
-        function: { name: call.name, arguments: call.arguments },
-      }));
+      wire.tool_calls = calls.map(
+        (call): OllamaFunctionCall => ({
+          type: 'function',
+          function: { name: call.name, arguments: call.arguments },
+        })
+      );
     }
     return wire;
   }

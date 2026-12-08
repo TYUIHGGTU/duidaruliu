@@ -16,7 +16,9 @@ import {
   type GroupId,
   type SectionId,
 } from './catalog';
+import { Audit } from './audit';
 import { Colors } from './colors';
+import { Evolution } from './evolution';
 import { Forms } from './forms';
 import { Glass } from './glass';
 import { Modals } from './modals';
@@ -42,6 +44,7 @@ const TIER_OPTIONS: { value: TierFilter; label: string }[] = [
   { value: 'guidelines', label: '设计规范' },
   { value: 'atoms', label: '原子组件' },
   { value: 'blocks', label: '块级组件' },
+  { value: 'insights', label: '工程与演进' },
 ];
 
 const THEMES: { value: Theme; label: string }[] = [
@@ -164,6 +167,7 @@ function GalleryFrame() {
   const showGuidelines = tier === 'all' || tier === 'guidelines';
   const showAtoms = tier === 'all' || tier === 'atoms';
   const showBlocks = tier === 'all' || tier === 'blocks';
+  const showInsights = tier === 'all' || tier === 'insights';
 
   return (
     <div className="chat-canvas flex min-h-screen">
@@ -283,7 +287,7 @@ function GalleryFrame() {
             <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
               本页是整个项目唯一的界面规范与组件样板间。新增或改动界面时先在此确认外观、深浅色、液态玻璃与交互状态，再接入具体业务，保证同一件事只有一种做法。
             </p>
-            <div className="mt-4 grid gap-2.5 sm:grid-cols-3">
+            <div className="mt-4 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
               {GROUPS.map((group) => {
                 const selected = tier === group.id;
                 return (
@@ -334,6 +338,14 @@ function GalleryFrame() {
               <Product />
               <Quotes />
               <Modals />
+            </div>
+          ) : null}
+
+          {showInsights ? (
+            <div className="flex flex-col gap-10">
+              <PillarHeader id="insights" />
+              <Audit />
+              <Evolution />
             </div>
           ) : null}
         </main>

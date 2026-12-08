@@ -6,7 +6,10 @@ import { fileURLToPath } from 'node:url';
 
 // pi-mcp 的 exports 没有 require 条件，也不能 resolve package.json。
 // 插件文件在 src/vite，依赖装在这个包的 node_modules。
-const piMcpRoot = join(dirname(fileURLToPath(import.meta.url)), '../../node_modules/@earendil-works/pi-mcp');
+const piMcpRoot = join(
+  dirname(fileURLToPath(import.meta.url)),
+  '../../node_modules/@earendil-works/pi-mcp'
+);
 if (!existsSync(join(piMcpRoot, 'dist/client.js'))) {
   throw new Error(`pi-mcp browser entry not found at ${piMcpRoot}`);
 }
@@ -108,7 +111,10 @@ export function piMcpBrowserPlugins() {
       enforce: 'pre',
       resolveId(id, importer) {
         if (id === '@earendil-works/pi-mcp') return '\0pi-mcp-browser';
-        if (id === '@earendil-works/pi-mcp/oauth' || id.startsWith('@earendil-works/pi-mcp/oauth/')) {
+        if (
+          id === '@earendil-works/pi-mcp/oauth' ||
+          id.startsWith('@earendil-works/pi-mcp/oauth/')
+        ) {
           return '\0pi-mcp-oauth-blocked';
         }
         if ((id === 'node:crypto' || id === 'crypto') && importer?.includes('pi-mcp')) {
@@ -138,7 +144,10 @@ export function piMcpBrowserPlugins() {
       name: 'buffer-bytelength-shim',
       enforce: 'pre',
       transform(code, id) {
-        if (!id.includes('pi-mcp') || (!code.includes('Buffer.byteLength') && !code.includes('Buffer.from'))) {
+        if (
+          !id.includes('pi-mcp') ||
+          (!code.includes('Buffer.byteLength') && !code.includes('Buffer.from'))
+        ) {
           return null;
         }
         return bufferByteLengthShim + '\n' + code;

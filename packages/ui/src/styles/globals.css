@@ -2,7 +2,6 @@
 
 @source '../**/*.{ts,tsx}';
 @source '../../../chat/src/**/*.{ts,tsx}';
-@source '../../../../apps/web/src/**/*.{ts,tsx}';
 
 @custom-variant dark (&:is(.dark *));
 

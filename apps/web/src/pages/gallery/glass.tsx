@@ -192,6 +192,7 @@ export function Glass() {
             ))}
           </div>
           <ScrollEdge edge="top" />
+          <ScrollEdge edge="bottom" />
           <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex h-(--bar-h) items-center gap-2 px-3">
             <div className="pointer-events-auto">
               <GlassGroup>

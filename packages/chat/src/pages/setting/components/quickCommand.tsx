@@ -1,5 +1,18 @@
 import { useEffect, useState } from 'react';
-import { Button, ConfirmDialog, Field, Input, Menu, MenuItem, Textarea } from '@ddrl/ui';
+import {
+  ActionRow,
+  Button,
+  ConfirmDialog,
+  EmptyRow,
+  Field,
+  Group,
+  Input,
+  Menu,
+  MenuItem,
+  NavRow,
+  PageIntro,
+  Textarea,
+} from '@ddrl/ui';
 import { Ellipsis, FolderPlus, Plus, RotateCcw } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
@@ -12,7 +25,6 @@ import {
   type QuickCommandCategory,
 } from '../../../utils/quickCommand';
 import { EditSheet, useSheetDraft } from './editSheet';
-import { ActionRow, EmptyRow, Group, NavRow, PageIntro } from './list';
 
 type CommandDraft = { categoryId: string; id?: string; title: string; content: string };
 type CategoryDraft = { id?: string; name: string };

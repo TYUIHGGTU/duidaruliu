@@ -113,11 +113,13 @@ function toAgentMessages(messages: Message[]): AgentMessage[] {
       const images: ImageContent[] = [
         ...layout.embedded.map((image) => embeddedImage(image.dataUrl)),
         ...userImages.map((image) => embeddedImage(image.dataUrl)),
-        ...layout.linked.map((image): ImageContent => ({
-          type: 'image',
-          data: image.url,
-          mimeType: LINKED_IMAGE_MIME,
-        })),
+        ...layout.linked.map(
+          (image): ImageContent => ({
+            type: 'image',
+            data: image.url,
+            mimeType: LINKED_IMAGE_MIME,
+          })
+        ),
       ];
       if (!images.length) {
         return { role: 'user', content: text, timestamp: message.createdAt };

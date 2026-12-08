@@ -69,6 +69,7 @@ export function AtomsSurfaces() {
       <Section id="alert">
         <div className="space-y-3">
           <Alert>服务地址留空时使用本机默认端口。</Alert>
+          <Alert tone="success">已成功连接到本地 Ollama 与 2 个 MCP 服务。</Alert>
           <Alert tone="warning">当前模型未开启工具能力，无法调用已连接的 MCP 服务。</Alert>
           <Alert
             tone="danger"
